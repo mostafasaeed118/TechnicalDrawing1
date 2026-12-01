@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>رسم هندسي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
+<style>
+:root{--bg:#fafafa;--ink:#0d0d0d;--mut:#6b6f76;--line:#d9d9d9;--y:#5b9cff;--b:#d6e6ff;--hl:#1d63ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Noto Naskh Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+body:before{content:"";display:block;height:22px;background:radial-gradient(circle at 14px 11px,#e5e5e5 3.2px,transparent 3.6px),radial-gradient(circle at 28px 11px,#e5e5e5 3.2px,transparent 3.6px),radial-gradient(circle at 42px 11px,#e5e5e5 3.2px,transparent 3.6px),#000}
+button,select{font:inherit;color:var(--ink)}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:8px 20px;background:var(--bg);border-bottom:1px solid var(--ink)}
+.brand{font-weight:700;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.ctl{margin-left:auto;display:flex;gap:8px;align-items:center;min-width:0}
+.bar button,.bar select{background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:500;cursor:pointer;max-width:260px}
+.bar button:hover{background:var(--ink);color:#fff}
+#prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--ink)}
+.wrap{max-width:1400px;margin:0 auto;padding:0 20px 60px}
+.sp{padding:26px 0 8px;scroll-margin-top:60px}
+.hero small{color:var(--mut);letter-spacing:.08em;font-weight:600}
+.hero h1{font:700 clamp(34px,5vw,56px)/1.05 Inter,"Noto Naskh Arabic",system-ui,sans-serif;letter-spacing:-.02em;margin:6px 0 8px;max-width:780px}
+.u{background:linear-gradient(transparent 62%,var(--y) 62%)}
+.hero p{font-size:17px;line-height:1.45;max-width:640px;margin:0 0 14px}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--ink);background:#fff;margin-top:8px}
+.toc button{border:0;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);background:#fff;color:var(--ink);padding:9px 12px;text-align:start;font-weight:600;font-size:13px;cursor:pointer}
+.toc button b{display:inline-block;background:var(--y);color:var(--ink);border-radius:999px;padding:0 8px;font-size:11px;margin-inline-end:8px}.toc button:hover{background:#f1f1ef}
+.ch{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.ch .num{font-weight:700;font-size:12px;background:var(--y);color:var(--ink);border-radius:999px;padding:3px 10px;margin-top:6px;flex-shrink:0}
+.ch .titles{display:flex;flex-direction:column;gap:2px}
+.ch h2{font:700 clamp(24px,3vw,32px)/1.2 Inter,"Noto Naskh Arabic",system-ui,sans-serif;letter-spacing:-.01em;margin:0}
+.ch .en{background:none;padding:0;border-radius:0;direction:ltr;font:500 15px Inter,system-ui,sans-serif;color:var(--mut);text-align:left;align-self:flex-start}
+.lab{background:#fff;border:1px solid var(--ink);border-radius:4px;padding:14px}
+.lab h4{display:inline-block;background:var(--b);color:var(--ink);border-radius:999px;padding:2px 12px;font-size:11px;font-weight:600;margin:0 0 10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tabs button{border:1px solid var(--ink);background:#ebebe8;color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px;cursor:pointer}
+.tabs button:hover{background:#dcdcd8}.tabs button.on{background:var(--y);color:var(--ink)}
+.lw{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
+.cvw canvas{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+.sb{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.b{border:1px solid var(--ink);background:#ebebe8;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer;font-size:13px}
+.b:hover{background:#dcdcd8}.b:active{background:var(--y)}.b:disabled{opacity:.4;cursor:default}
+.cur-step{margin-top:12px;border:1px solid var(--ink);background:var(--b);color:var(--ink);border-radius:4px;padding:11px 13px}
+.cur-step .cs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:12px;font-weight:700;color:var(--ink)}
+.cur-step .cs-badge{background:var(--y);color:var(--ink);border-radius:999px;padding:2px 10px}
+.cur-step .cs-body{font-size:14.5px;line-height:1.5;font-weight:600;color:var(--ink);margin:0}
+.cur-step .cs-tool{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:600;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.steps-acc{margin-top:10px;border:1px solid var(--ink);border-radius:4px;background:#fff;overflow:hidden}
+.steps-acc summary{list-style:none;cursor:pointer;padding:9px 12px;font-weight:700;font-size:13px;background:#ebebe8;color:var(--ink);display:flex;align-items:center;justify-content:space-between;user-select:none}
+.steps-acc summary:hover{background:#dcdcd8}
+.steps-acc summary::-webkit-details-marker{display:none}
+.steps-acc summary .acc-arrow{transition:transform .2s ease;font-size:11px;color:var(--ink)}
+.steps-acc[open] summary{border-bottom:1px solid var(--ink);background:var(--y);color:var(--ink)}
+.steps-acc[open] summary .acc-arrow{transform:rotate(180deg)}
+.steps{list-style:none;margin:0;padding:8px;max-height:360px;overflow:auto;position:relative}
+.steps li{margin:0 0 6px}.steps li:last-child{margin-bottom:0}
+.steps button{width:100%;display:grid;grid-template-columns:26px 1fr;gap:4px 10px;text-align:start;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;padding:8px 10px;cursor:pointer;font-size:13.5px;line-height:1.4}
+.steps button:hover{border-color:var(--ink)}
+.steps b{grid-row:1/3;width:24px;height:24px;border-radius:50%;background:#ebebe8;color:var(--ink);display:grid;place-items:center;font-size:12px}
+.steps small{color:var(--mut);font-weight:600;font-size:11.5px}
+.steps li.done button{color:var(--mut)}.steps li.done b{background:var(--b);color:var(--ink)}
+.steps li.on button{background:var(--y);border-color:var(--ink);color:var(--ink);font-weight:600}.steps li.on b{background:#000;color:#fff}.steps li.on small{color:var(--ink)}
+.kp{margin-top:16px;border:1px solid var(--ink);border-radius:4px;background:#fff;overflow:hidden}
+.kh{background:var(--y);color:var(--ink);padding:9px 14px;font-weight:700;font-size:12px;border-bottom:1px solid var(--ink)}
+.kp ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:0 -1px -1px 0;padding:0;list-style:none;counter-reset:k}
+.kp li{padding:10px 12px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:14px;line-height:1.45}
+.kp li:before{counter-increment:k;content:counter(k);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--y);color:var(--ink);font-size:11px;font-weight:700;margin-inline-end:8px}
+.kp li b{background:linear-gradient(transparent 58%,var(--y) 58%)}
+@media(max-width:900px){.lw{grid-template-columns:1fr}.steps{max-height:320px}}
+@media(max-width:760px){.bar{flex-wrap:wrap;gap:4px 8px;padding:6px 10px}.brand{flex:1 1 100%;font-size:13px}.ctl{flex:1 1 100%}.ctl select{flex:1 1 0;min-width:0;max-width:none}}
+</style></head><body>
+<header class="bar"><b class="brand">📐 رسم هندسي</b><div class="ctl"><button id="pv" aria-label="الفصل السابق">▶</button><select id="sel" aria-label="اختر الفصل"></select><button id="nx" aria-label="الفصل التالي">◀</button></div><i id="prog"></i></header>
+<main class="wrap" id="main"></main>
+<script>
+
+const $=id=>document.getElementById(id),PI=Math.PI,c30=Math.cos(PI/6),INK='#0d0d0d',BLUE='#1d63ff',RED='#e03131';
+const ST={c:{col:'#8d97aa',w:1.3},d:{col:'#8d97aa',w:1.3,dash:[6,5]},ctr:{col:'#5f7fb5',w:1.3,dash:[14,4,3,4]},t:{col:'#222',w:1.7},e:{col:INK,w:2.8}};
+const L=(a,b,s)=>({k:'l',a,b,s:s||'c'}),A=(c,r,a0,da,s,clip)=>({k:'a',c,r,a0,da,s:s||'e',clip}),P=(p,l)=>({k:'p',p,l}),T=(p,txt,o)=>Object.assign({k:'t',p,txt},o),F=(pts,col)=>({k:'f',pts,col}),FE=(e,col)=>({k:'fe',e,col});
+const poly=(g,pts)=>{g.beginPath();pts.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.closePath()};
+function arcS(c,r,p1,p2,s,clip){const a1=Math.atan2(p1[1]-c[1],p1[0]-c[0]),a2=Math.atan2(p2[1]-c[1],p2[0]-c[0]);return A(c,r,a1,((a2-a1+3*PI)%(2*PI))-PI,s,clip)}
+function E4(cx,cy,d,u){const h=.5*d*u,c=c30*d*u;return{cx,cy,h,c,F:[cx,cy+h],T:[cx,cy-h],L:[cx-c,cy],R:[cx+c,cy],TL:[cx-c/2,cy-h/2],TR:[cx+c/2,cy-h/2],FL:[cx-c/2,cy+h/2],FR:[cx+c/2,cy+h/2],P3:[cx-c/3,cy],P4:[cx+c/3,cy],R1:Math.hypot(c/2,1.5*h),r2:Math.hypot(c/6,h/2)}}
+const eArcs=(e,s,clip)=>[arcS(e.F,e.R1,e.TL,e.TR,s,clip),arcS(e.P4,e.r2,e.TR,e.FR,s,clip),arcS(e.T,e.R1,e.FR,e.FL,s,clip),arcS(e.P3,e.r2,e.FL,e.TL,s,clip)];
+const ellPath=(g,e)=>{g.beginPath();eArcs(e,'e').forEach((q,i)=>{if(!i)g.moveTo(q.c[0]+q.r*Math.cos(q.a0),q.c[1]+q.r*Math.sin(q.a0));g.arc(q.c[0],q.c[1],q.r,q.a0,q.a0+q.da,q.da<0)});g.closePath()};
+const rhombus=(e,s)=>[L(e.F,e.R,s),L(e.R,e.T,s),L(e.T,e.L,s),L(e.L,e.F,s)];
+const centreDots=(e,sfx)=>[P(e.F,'1'+(sfx||'')),P(e.T,'2'+(sfx||'')),P(e.P3,'3'+(sfx||'')),P(e.P4,'4'+(sfx||''))];
+function drawCompass(g,c,tip){const d=dist(c,tip);if(d<1)return;const L=Math.max(150,d*.62),mx=(c[0]+tip[0])/2,my=(c[1]+tip[1])/2;let ux=-(tip[1]-c[1])/d,uy=(tip[0]-c[0])/d;if(uy>0){ux=-ux;uy=-uy}const h=Math.sqrt(Math.max(100,L*L-d*d/4)),H=[mx+ux*h,my+uy*h];
+const lp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const seg=(a,b,w1,w2,col,ol)=>{const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,nx=-dy/n,ny=dx/n;g.fillStyle=col;g.strokeStyle=ol||'#2a2f38';g.lineWidth=1;g.beginPath();g.moveTo(a[0]+nx*w1/2,a[1]+ny*w1/2);g.lineTo(b[0]+nx*w2/2,b[1]+ny*w2/2);g.lineTo(b[0]-nx*w2/2,b[1]-ny*w2/2);g.lineTo(a[0]-nx*w1/2,a[1]-ny*w1/2);g.closePath();g.fill();g.stroke()};
+g.save();g.lineCap='round';g.lineJoin='round';
+g.strokeStyle='rgba(29,99,255,.28)';g.lineWidth=1.2;g.setLineDash([5,4]);g.beginPath();g.moveTo(c[0],c[1]);g.lineTo(tip[0],tip[1]);g.stroke();g.setLineDash([]);
+const K1=lp(H,c,.62);seg(H,K1,9,6,'#b8c0cc');seg(K1,c,3.2,.6,'#3a3f4a','#222');
+const K2=lp(H,tip,.62),K3=lp(K2,tip,.62),K4=lp(K2,tip,.86);seg(H,K2,9,6,'#b8c0cc');
+g.fillStyle='#7d8694';g.beginPath();g.arc(K2[0],K2[1],4.5,0,7);g.fill();g.stroke();
+seg(K2,K3,8,8,'#8a93a1');seg(K3,K4,8,7,'#d9dee6');seg(K4,tip,7,1.2,'#e2b97a','#8a6a35');
+const lt=lp(K4,tip,.62);seg(lt,tip,2.6,.8,'#222','#222');
+const dx=H[0]-mx,dy=H[1]-my,n=Math.hypot(dx,dy)||1,ex=dx/n,ey=dy/n,T1=[H[0]+ex*16,H[1]+ey*16],T2=[H[0]+ex*34,H[1]+ey*34];
+seg(H,T1,6,6,'#8a93a1');seg(T1,T2,10,10,'#4a505c');
+g.fillStyle='#d5dae2';g.strokeStyle='#2a2f38';g.lineWidth=1.2;g.beginPath();g.arc(H[0],H[1],8,0,7);g.fill();g.stroke();g.fillStyle='#4a505c';g.beginPath();g.arc(H[0],H[1],2.8,0,7);g.fill();
+g.restore()}
+function drawPrim(g,q,cur,p,fade){const dim=!cur&&fade&&(q.s=='c'||q.s=='d'||q.s=='ctr');g.save();g.setLineDash([]);g.lineCap='round';g.lineJoin='round';if(dim)g.globalAlpha=.22;
+if(q.k=='f'){g.globalAlpha*=cur?p:1;g.fillStyle=q.col;poly(g,q.pts);g.fill()}
+else if(q.k=='fe'){g.globalAlpha*=cur?p:1;g.fillStyle=q.col;ellPath(g,q.e);g.fill()}
+else if(q.k=='l'){const s=ST[q.s]||ST.c,e=cur?p:1;g.strokeStyle=cur?BLUE:s.col;g.lineWidth=s.w+(cur?1.4:0);g.setLineDash(s.dash||[]);g.beginPath();g.moveTo(q.a[0],q.a[1]);g.lineTo(q.a[0]+(q.b[0]-q.a[0])*e,q.a[1]+(q.b[1]-q.a[1])*e);g.stroke()}
+else if(q.k=='a'){if(cur&&p<=0){g.restore();return}const s=ST[q.s]||ST.e,e=cur?p:1;g.save();if(q.clip){ellPath(g,q.clip);g.clip()}g.strokeStyle=cur?BLUE:s.col;g.lineWidth=s.w+(cur?1.2:0);g.setLineDash(s.dash||[]);g.beginPath();g.arc(q.c[0],q.c[1],q.r,q.a0,q.a0+q.da*e,q.da<0);g.stroke();g.restore();
+if(cur){g.fillStyle=RED;g.beginPath();g.arc(q.c[0],q.c[1],5.5,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.6;g.beginPath();g.arc(q.c[0],q.c[1],5.5,0,7);g.stroke();if(p<1)drawCompass(g,q.c,[q.c[0]+q.r*Math.cos(q.a0+q.da*p),q.c[1]+q.r*Math.sin(q.a0+q.da*p)])}}
+else if(q.k=='p'){if(!cur||p>.15){g.fillStyle=cur?RED:INK;g.beginPath();g.arc(q.p[0],q.p[1],cur?6:4,0,7);g.fill();if(cur){g.strokeStyle='#fff';g.lineWidth=1.6;g.beginPath();g.arc(q.p[0],q.p[1],6,0,7);g.stroke()}if(q.l){g.font='700 13px Inter,system-ui,sans-serif';g.fillStyle=cur?RED:INK;g.fillText(q.l,q.p[0]+8,q.p[1]-8)}}}
+else if(q.k=='t'){g.globalAlpha*=cur?Math.max(0,Math.min(1,p*2-.4)):1;g.font=(q.sz||13)+'px Inter,system-ui,sans-serif';if(q.bold)g.font='700 '+(q.sz||13)+'px Inter,system-ui,sans-serif';g.fillStyle=cur?BLUE:(q.col||'#333');g.textAlign=q.al||'left';g.fillText(q.txt,q.p[0],q.p[1])}
+g.restore()}
+const SS=[];
+function stepper(id,o){const root=$(id),W=o.w,H=o.h;
+root.innerHTML=(o.extra||'')+'<div class="lw"><div class="cvw"><canvas width="'+W+'" height="'+H+'"></canvas></div><div class="sd"><div class="sb"><button class="b" data-a="back">السابق ▶</button><button class="b" data-a="next">◀ التالي</button><button class="b" data-a="reset">↺ من البداية</button></div><div class="cur-step"><div class="cs-head"><span class="cs-badge cs-num"></span><span class="cs-tot"></span></div><p class="cs-body"></p><span class="cs-tool"></span></div><details class="steps-acc"><summary><span>الخطوات</span><span class="acc-arrow">▼</span></summary><ol class="steps"></ol></details></div></div>';
+const g=root.querySelector('canvas').getContext('2d'),ol=root.querySelector('.steps'),csNum=root.querySelector('.cs-num'),csTot=root.querySelector('.cs-tot'),csBody=root.querySelector('.cs-body'),csTool=root.querySelector('.cs-tool'),accCnt=root.querySelector('.acc-cnt'),bb=root.querySelectorAll('[data-a]');
+const S={k:0,p:0,dirty:1,all:false,steps:o.steps};
+function mark(){[...ol.children].forEach((li,i)=>{li.className=(!S.all&&i==S.k)?'on':(S.all||i<S.k)?'done':'';li.querySelector('b').textContent=(S.all||i<S.k)?'✓':i+1});
+const curS=S.steps[S.k];
+csNum.textContent=S.all?'كل الخطوات':'الخطوة رقم '+(S.k+1);
+csTot.textContent=(S.k+1)+' من '+S.steps.length;
+csBody.textContent=curS?('الخطوة '+(S.k+1)+': '+curS.t):'';
+if(curS&&curS.tn){csTool.style.display='inline-block';csTool.textContent='🔧 الأداة: '+curS.tn}else{csTool.style.display='none'}
+bb[0].disabled=S.k==0&&!S.all;bb[1].disabled=!S.all&&S.k>=S.steps.length-1;
+const on=ol.children[S.k];if(on&&!S.all){const t=on.offsetTop;if(t<ol.scrollTop||t+on.offsetHeight>ol.scrollTop+ol.clientHeight)ol.scrollTop=Math.max(0,t-8)}o.onStep&&o.onStep(S)}
+function list(){ol.innerHTML='';S.steps.forEach((s,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<b></b><span></span><small></small>';b.querySelector('span').textContent=(i+1)+'. '+s.t;b.querySelector('small').textContent=s.tn?'🔧 '+s.tn:'';if(!s.tn)b.querySelector('small').remove();b.onclick=()=>S.go(i);li.appendChild(b);ol.appendChild(li)});mark()}
+S.go=i=>{S.all=false;S.k=Math.max(0,Math.min(S.steps.length-1,i));S.p=0;S.dirty=1;mark()};
+S.setSteps=st=>{S.steps=st;S.all=false;S.k=0;S.p=0;S.dirty=1;list()};
+S.showAll=()=>{S.k=S.steps.length-1;S.all=true;S.p=1;S.dirty=1;mark()};
+bb.forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(S.all&&a!='reset'){S.go(a=='next'?0:S.steps.length-2);return}S.go(a=='next'?S.k+1:a=='back'?S.k-1:0)});
+S.draw=()=>{g.clearRect(0,0,W,H);const fade=S.all||S.steps.slice(0,S.k+1).some(s=>s.fade);o.bg&&o.bg(g,S);S.steps.forEach((s,i)=>{if(S.all||i<=S.k){const cu=!S.all&&i==S.k,ar=s.prims.filter(q=>q.k=='a'),n=ar.length;s.prims.forEach(q=>{let pp=S.p;if(cu&&n){if(q.k=='a')pp=Math.max(0,Math.min(1,S.p*n-ar.indexOf(q)));else if(q.k=='p')pp=S.p>=.9?1:0}drawPrim(g,q,cu,pp,fade)})}});const cs=S.steps[S.k];if(cs&&cs.tool&&!S.all)cs.tool(g,S.p)};
+list();SS.push(S);return S}
+let last=0;function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;SS.forEach(S=>{if(S.p<1){{const cs=S.steps[S.k],na=cs&&!S.all?cs.prims.filter(q=>q.k=='a').length:0;S.p=Math.min(1,S.p+dt/(.9*Math.max(1,na*.75)))};S.dirty=1}if(S.dirty){S.dirty=0;S.draw()}});requestAnimationFrame(tick)}
+
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],ang=(c,p)=>Math.atan2(p[1]-c[1],p[0]-c[0]),pol=(c,r,a)=>[c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)],add=(p,v,k)=>[p[0]+v[0]*k,p[1]+v[1]*k];
+const ci=(c1,r1,c2,r2,s)=>{const d=dist(c1,c2),a=(d*d+r1*r1-r2*r2)/(2*d),h=Math.sqrt(Math.max(0,r1*r1-a*a)),ux=(c2[0]-c1[0])/d,uy=(c2[1]-c1[1])/d;return[c1[0]+a*ux-s*h*uy,c1[1]+a*uy+s*h*ux]};
+const ciBy=(c1,r1,c2,r2,f)=>{const a=ci(c1,r1,c2,r2,1),b=ci(c1,r1,c2,r2,-1);return f(a)>f(b)?a:b},UP=p=>-p[1],DN=p=>p[1],RT=p=>p[0],LT=p=>-p[0];
+const arcTo=(c,r,t,sp)=>A(c,r,ang(c,t)-sp*PI/180,2*sp*PI/180,'c'),circ=(c,r,s)=>A(c,r,0,2*PI,s||'t');
+const rightAngle=(p,d1,d2,k)=>{k=k||16;const a=add(p,d1,k),b=add(a,d2,k),c=add(p,d2,k);return[L(a,b,'t'),L(b,c,'t')]};
+const tk=(p,th)=>L([p[0]-6*Math.sin(th),p[1]+6*Math.cos(th)],[p[0]+6*Math.sin(th),p[1]-6*Math.cos(th)],'t');
+function ruler(a,b){return(g,p)=>{const th=Math.atan2(b[1]-a[1],b[0]-a[0]),len=dist(a,b);g.save();g.translate(a[0],a[1]);g.rotate(th);g.globalAlpha=.5*Math.min(1,p*3)+.12;g.fillStyle='#9aa7bd';g.strokeStyle='#5f6b80';g.lineWidth=1.2;g.fillRect(-60,2,len+120,28);g.strokeRect(-60,2,len+120,28);g.beginPath();for(let x=-50;x<len+60;x+=10){g.moveTo(x,2);g.lineTo(x,x%50==0?14:8)}g.stroke();g.restore()}}
+const poly2=(pts,s)=>pts.map((p,i)=>L(p,pts[(i+1)%pts.length],s||'e')),FILL='rgba(91,156,255,.22)';
+/* 1 bisect a line */
+function g1(){const A=[190,235],B=[630,235],r=250,M=mid(A,B),C=ciBy(A,r,B,r,UP),D=ciBy(A,r,B,r,DN),th=0;
+return[
+{t:'ارسم الخط المستقيم AB المعلوم.',tn:'Ruler',tool:ruler(A,B),prims:[L(A,B,'t'),P(A,'A'),P(B,'B')]},
+{t:'افتح البرجل (compass) أكتر من نص AB. حط إبرة البرجل على A وارسم قوس فوق الخط وتحته.',tn:'Compass',prims:[arcTo(A,r,C,20),arcTo(A,r,D,20)]},
+{t:'سيب فتحة البرجل زي ما هي. حط الإبرة على B وارسم قوسين يقطعوا الأقواس الأولى. سمّي نقط التقاطع C و D.',tn:'Compass',prims:[arcTo(B,r,C,20),arcTo(B,r,D,20),P(C,'C'),P(D,'D')]},
+{t:'وصّل C بـ D بالمسطرة (ruler). المستقيم CD يقطع AB في نقطة المنتصف M ويكون عمودي عليه.',tn:'Ruler',tool:ruler(C,D),fade:true,prims:[L(C,D,'e'),P(M,'M'),...rightAngle(M,[1,0],[0,-1]),tk(mid(A,M),th+PI/2),tk(mid(M,B),th+PI/2),T([M[0]+24,M[1]+34],'AM = MB',{bold:1,sz:14})]},{t:'النتيجة النهائية: المستقيم CD ينصّف AB عمودياً عند M بدون أي أدوات.',fade:true,prims:[]}]}
+/* 2 perpendicular from a point on the line */
+function g2(){const A=[120,300],B=[700,300],Pp=[400,300],r1=130,C=[Pp[0]-r1,300],D=[Pp[0]+r1,300],r2=200,E=ciBy(C,r2,D,r2,UP);
+return[
+{t:'ارسم المستقيم AB وعلّم النقطة P عليه.',tn:'Ruler',tool:ruler(A,B),prims:[L(A,B,'t'),P(A,'A'),P(B,'B'),P(Pp,'P')]},
+{t:'حط إبرة البرجل على P. وبأي فتحة علّم النقطتين C و D على المستقيم، واحدة على كل ناحية من P.',tn:'Compass',prims:[arcTo(Pp,r1,C,16),arcTo(Pp,r1,D,16),P(C,'C'),P(D,'D')]},
+{t:'افتح البرجل أوسع من CP. حط الإبرة على C وارسم قوس فوق المستقيم.',tn:'Compass',prims:[arcTo(C,r2,E,16)]},
+{t:'سيب نفس الفتحة. حط الإبرة على D وارسم قوس يقطع القوس الأول في E.',tn:'Compass',prims:[arcTo(D,r2,E,16),P(E,'E')]},
+{t:'وصّل P بـ E. المستقيم PE عمودي (perpendicular) على AB عند P.',tn:'Ruler',tool:ruler(Pp,E),fade:true,prims:[L(Pp,E,'e'),...rightAngle(Pp,[1,0],[0,-1]),T([Pp[0]+24,Pp[1]-40],'90°',{bold:1,sz:14})]},{t:'النتيجة النهائية: المستقيم PE عمودي على AB عند P بدون أي أدوات.',fade:true,prims:[]}]}
+/* 3 perpendicular from a point outside */
+function g3(){const A=[110,300],B=[740,300],Pp=[340,90],r1=250,dx=Math.sqrt(r1*r1-210*210),C=[Pp[0]-dx,300],D=[Pp[0]+dx,300],r2=165,E=ciBy(C,r2,D,r2,DN),Fp=[Pp[0],300];
+return[
+{t:'ارسم المستقيم AB وعلّم النقطة P خارجه.',tn:'Ruler',tool:ruler(A,B),prims:[L(A,B,'t'),P(A,'A'),P(B,'B'),P(Pp,'P')]},
+{t:'حط إبرة البرجل على P. وبفتحة كبيرة كفاية ارسم قوس يقطع AB في نقطتين C و D.',tn:'Compass',prims:[arcS(Pp,r1,C,D,'c'),P(C,'C'),P(D,'D')]},
+{t:'افتح البرجل أكتر من نص CD. حط الإبرة على C وارسم قوس تحت المستقيم.',tn:'Compass',prims:[arcTo(C,r2,E,16)]},
+{t:'سيب نفس الفتحة. حط الإبرة على D وارسم قوس يقطع القوس الأول في E.',tn:'Compass',prims:[arcTo(D,r2,E,16),P(E,'E')]},
+{t:'وصّل P بـ E. المستقيم PE يقطع AB في F ويكون عمودي عليه.',tn:'Ruler',tool:ruler(Pp,E),fade:true,prims:[L(Pp,E,'e'),P(Fp,'F'),...rightAngle(Fp,[1,0],[0,-1]),T([Fp[0]+24,Fp[1]-28],'90°',{bold:1,sz:14})]},{t:'النتيجة النهائية: المستقيم PE عمودي على AB ويقابله في F بدون أي أدوات.',fade:true,prims:[]}]}
+/* 4 divide a line into equal parts */
+function g4(){const A=[130,350],B=[670,350],u=[Math.cos(32*PI/180),-Math.sin(32*PI/180)],s=75,n=5,Pk=k=>add(A,u,s*k),Qk=k=>[A[0]+(B[0]-A[0])*k/n,350],Cc=add(A,u,430),ks=[1,2,3,4,5];
+return[
+{t:'ارسم المستقيم AB المعلوم. هنقسمه لـ 5 أجزاء متساوية.',tn:'Ruler',tool:ruler(A,B),prims:[L(A,B,'t'),P(A,'A'),P(B,'B')]},
+{t:'من A ارسم مستقيم تاني AC بأي زاوية مناسبة (حوالي 30°). لازم يكون طويل كفاية لـ 5 خطوات.',tn:'Ruler / set square',tool:ruler(A,Cc),prims:[L(A,Cc,'t'),T(add(Cc,u,10),'C',{bold:1,sz:14})]},
+{t:'ظبط البرجل على فتحة مناسبة. ابدأ من A وعلّم 5 مسافات متساوية على AC. رقّم العلامات.',tn:'Compass',prims:[...ks.map(k=>arcTo(Pk(k-1),s,Pk(k),11)),...ks.map(k=>P(Pk(k),String(k)))]},
+{t:'وصّل آخر علامة (5) بـ B.',tn:'Ruler',tool:ruler(Pk(5),B),prims:[L(Pk(5),B,'t')]},
+{t:'من العلامات 4 و 3 و 2 و 1 ارسم مستقيمات توازي 5B لحد ما تقابل AB. حرّك الكوس (set square) على المسطرة.',tn:'Ruler + set square (sliding)',tool:ruler(Pk(3),Qk(3)),prims:[4,3,2,1].map(k=>L(Pk(k),Qk(k),'t'))},
+{t:'النقط اللي المستقيمات دي بتقطع فيها AB بتقسمه لـ 5 أجزاء متساوية.',tn:'Pencil',fade:true,prims:[...ks.slice(0,4).map(k=>P(Qk(k),String(k))),T([A[0]+(B[0]-A[0])/2,B[1]+40],'AB ÷ 5 = 5 أجزاء متساوية',{bold:1,sz:14,al:'center'}),...ks.map(k=>tk([A[0]+(B[0]-A[0])*(k-.5)/n,350],PI/2))]},{t:'النتيجة النهائية: المستقيم AB مقسّم إلى 5 أجزاء متساوية بدون أي أدوات.',fade:true,prims:[]}]}
+/* 5 bisect an angle */
+function g5(){const O=[220,350],a=70*PI/180,Aa=[740,350],Bb=pol(O,330,-a),r0=140,Pq=[O[0]+r0,350],Qq=pol(O,r0,-a),r1=120,R=ciBy(Pq,r1,Qq,r1,UP),aR=ang(O,R),End=pol(O,470,aR);
+return[
+{t:'ارسم الزاوية المعلومة AOB بالمسطرة.',tn:'Ruler',tool:ruler(O,Aa),prims:[L(O,Aa,'t'),L(O,Bb,'t'),P(O,'O'),P(Aa,'A'),P(Bb,'B')]},
+{t:'حط إبرة البرجل على O وارسم قوس يقطع ضلعي الزاوية. سمّي نقط التقاطع P و Q.',tn:'Compass',prims:[arcS(O,r0,Pq,Qq,'c'),P(Pq,'P'),P(Qq,'Q')]},
+{t:'افتح البرجل أكتر من نص PQ. حط الإبرة على P وارسم قوس جوه الزاوية.',tn:'Compass',prims:[arcTo(Pq,r1,R,16)]},
+{t:'سيب نفس الفتحة. حط الإبرة على Q وارسم قوس يقطع القوس الأول في R.',tn:'Compass',prims:[arcTo(Qq,r1,R,16),P(R,'R')]},
+{t:'ارسم المستقيم OR بالمسطرة. هو منصّف الزاوية (angle bisector): الزاويتين α متساويتين.',tn:'Ruler',tool:ruler(O,End),fade:true,prims:[L(O,End,'e'),A(O,75,0,aR,'t'),A(O,75,aR,-a-aR,'t'),T(pol(O,100,aR/2),'α',{bold:1,sz:15,al:'center'}),T(pol(O,100,(aR-a)/2),'α',{bold:1,sz:15,al:'center'})]},{t:'النتيجة النهائية: المستقيم OR منصّف الزاوية AOB إلى زاويتين متساويتين α بدون أي أدوات.',fade:true,prims:[]}]}
+/* 6 regular pentagon, given side */
+function g6(){const s=170,A=[270,375],B=[A[0]+s,375],M=mid(A,B),rr=.75*s,X=ciBy(A,rr,B,rr,UP),C=[B[0],B[1]-s],MC=dist(M,C),D=[M[0]+MC,375],d=dist(A,D),E=ciBy(A,d,B,d,UP),Pv=ciBy(B,s,E,s,RT),Qv=ciBy(A,s,E,s,LT),pent=[A,B,Pv,E,Qv];
+return[
+{t:'ارسم الضلع AB المعلوم.',tn:'Ruler',tool:ruler(A,B),prims:[L(A,B,'t'),P(A,'A'),P(B,'B')]},
+{t:'نصّف AB: ارسم قوسين متساويين من A و B فوق المستقيم ووصّل تقاطعهم بـ AB. كده تجيب نقطة المنتصف M.',tn:'Compass + ruler',prims:[arcTo(A,rr,X,15),arcTo(B,rr,X,15),L(X,M,'c'),P(M,'M')]},
+{t:'عند B أقم عمود وعلّم C بحيث BC = AB.',tn:'Set square + compass',prims:[L(B,[B[0],B[1]-s-24],'c'),arcTo(B,s,C,14),P(C,'C'),...rightAngle(B,[-1,0],[0,-1],14)]},
+{t:'وصّل M بـ C.',tn:'Ruler',tool:ruler(M,C),prims:[L(M,C,'c')]},
+{t:'مركز M وفتحة MC: ارسم قوس من C يقطع امتداد AB في D. AD هو قطر الخماسي (diagonal).',tn:'Compass',prims:[L(B,[D[0]+30,375],'c'),arcS(M,MC,C,D,'c'),P(D,'D')]},
+{t:'افتح البرجل على AD. ارسم قوس من A وقوس من B. يتقاطعوا في E، الرأس العلوي.',tn:'Compass',prims:[arcTo(A,d,E,12),arcTo(B,d,E,12),P(E,'E')]},
+{t:'افتح البرجل على AB. ارسم قوس من B وقوس من E. يتقاطعوا في P.',tn:'Compass',prims:[arcTo(B,s,Pv,14),arcTo(E,s,Pv,14),P(Pv,'P')]},
+{t:'بنفس الفتحة، ارسم قوس من A وقوس من E. يتقاطعوا في Q.',tn:'Compass',prims:[arcTo(A,s,Qv,14),arcTo(E,s,Qv,14),P(Qv,'Q')]},
+{t:'وصّل A و B و P و E و Q بخطوط تخينة. الأضلاع الخمسة كلها تساوي AB.',tn:'Ruler + pencil',fade:true,prims:[F(pent,FILL),...poly2(pent)]},{t:'النتيجة النهائية: الخماسي المنتظم ABPEQ مكتمل بطول ضلع AB بدون أي أدوات.',fade:true,prims:[]}]}
+/* 7 regular pentagon inside a circle */
+function g7(){const O=[330,225],R=170,C=pol(O,R,-PI/2),Aa=[O[0]-R,225],Bb=[O[0]+R,225],Dd=[O[0],225+R],M=[O[0]+R/2,225],rr=.75*R,X=ciBy(O,rr,Bb,rr,UP),Y=ciBy(O,rr,Bb,rr,DN),MC=dist(M,C),N=[M[0]-MC,225],sd=dist(C,N),V=k=>pol(O,R,-PI/2+k*2*PI/5),pent=[0,1,2,3,4].map(V);
+return[
+{t:'ارسم الدائرة (مركز O، نصف قطر R) وخطي المركز AB و CD.',tn:'Compass + ruler',prims:[circ(O,R),L(Aa,Bb,'ctr'),L(C,Dd,'ctr'),P(O,'O'),P(C,'C'),P(Bb,'B'),P(Aa,'A'),P(Dd,'D')]},
+{t:'نصّف نصف القطر OB: ارسم أقواس متساوية من O و B ووصّل تقاطعاتهم. كده تجيب نقطة المنتصف M.',tn:'Compass + ruler',prims:[arcTo(O,rr,X,16),arcTo(O,rr,Y,16),arcTo(Bb,rr,X,16),arcTo(Bb,rr,Y,16),L(X,Y,'c'),P(M,'M')]},
+{t:'مركز M وفتحة MC: ارسم قوس من C يقطع OA في N.',tn:'Compass',prims:[arcS(M,MC,C,N,'c'),P(N,'N')]},
+{t:'المسافة CN هي طول ضلع الخماسي. افتح البرجل على CN.',tn:'Ruler / compass',prims:[L(C,N,'d'),T([N[0]+10,N[1]+34],'CN = الضلع',{bold:1,sz:14})]},
+{t:'حط إبرة البرجل على C وعلّم النقطتين 1 و 4 على الدائرة، واحدة على كل ناحية من C.',tn:'Compass',prims:[arcTo(C,sd,V(1),9),arcTo(C,sd,V(4),9),P(V(1),'1'),P(V(4),'4')]},
+{t:'بنفس الفتحة، من 1 علّم النقطة 2 ومن 4 علّم النقطة 3.',tn:'Compass',prims:[arcTo(V(1),sd,V(2),9),arcTo(V(4),sd,V(3),9),P(V(2),'2'),P(V(3),'3')]},
+{t:'وصّل C و 1 و 2 و 3 و 4 بخطوط تخينة. الأضلاع الخمسة متساوية.',tn:'Ruler + pencil',fade:true,prims:[F(pent,FILL),...poly2(pent)]},{t:'النتيجة النهائية: الخماسي المنتظم داخل الدائرة مكتمل بدون أي أدوات.',fade:true,prims:[]}]}
+/* 8 regular hexagon, given side */
+function g8(){const s=150,A=[300,385],B=[450,385],O=ciBy(A,s,B,s,UP),V=a=>pol(O,s,a*PI/180),C=V(0),D=V(-60),E=V(-120),Ff=V(180),hex=[A,B,C,D,E,Ff];
+return[
+{t:'ارسم الضلع AB المعلوم.',tn:'Ruler',tool:ruler(A,B),prims:[L(A,B,'t'),P(A,'A'),P(B,'B')]},
+{t:'افتح البرجل على AB. ارسم قوس من A وقوس من B. يتقاطعوا في O، مركز السداسي.',tn:'Compass',prims:[arcTo(A,s,O,14),arcTo(B,s,O,14),P(O,'O')]},
+{t:'مركز O وفتحة OA: ارسم الدائرة المارة بـ A و B.',tn:'Compass',prims:[circ(O,s,'c')]},
+{t:'سيب الفتحة AB. من B علّم C على الدائرة، وبعدين من C علّم D.',tn:'Compass',prims:[arcTo(B,s,C,12),arcTo(C,s,D,12),P(C,'C'),P(D,'D')]},
+{t:'من D علّم E، وبعدين من E علّم F. المفروض F تقابل A.',tn:'Compass',prims:[arcTo(D,s,E,12),arcTo(E,s,Ff,12),P(E,'E'),P(Ff,'F')]},
+{t:'وصّل A و B و C و D و E و F بخطوط تخينة. الأضلاع الستة كلها تساوي AB.',tn:'Ruler + pencil',fade:true,prims:[F(hex,FILL),...poly2(hex)]},{t:'النتيجة النهائية: السداسي المنتظم ABCDEF مكتمل بطول ضلع AB بدون أي أدوات.',fade:true,prims:[]}]}
+/* 9 regular hexagon inside a circle */
+function g9(){const O=[330,225],R=170,V=a=>pol(O,R,a*PI/180),A0=V(180),B=V(240),C=V(300),D=V(0),E=V(60),Ff=V(120),hex=[A0,B,C,D,E,Ff];
+return[
+{t:'ارسم الدائرة (مركز O، نصف قطر R) والقطر الأفقي AD.',tn:'Compass + ruler',prims:[circ(O,R),L(A0,D,'ctr'),P(O,'O'),P(A0,'A'),P(D,'D')]},
+{t:'سيب البرجل مفتوح على R. حط الإبرة على A وعلّم B و F على الدائرة.',tn:'Compass',prims:[arcTo(A0,R,B,12),arcTo(A0,R,Ff,12),P(B,'B'),P(Ff,'F')]},
+{t:'حط إبرة البرجل على D (بنفس الفتحة) وعلّم C و E على الدائرة.',tn:'Compass',prims:[arcTo(D,R,C,12),arcTo(D,R,E,12),P(C,'C'),P(E,'E')]},
+{t:'وصّل A و B و C و D و E و F بخطوط تخينة. كل ضلع يساوي R.',tn:'Ruler + pencil',fade:true,prims:[F(hex,FILL),...poly2(hex)]},{t:'النتيجة النهائية: السداسي المنتظم داخل الدائرة مكتمل بدون أي أدوات.',fade:true,prims:[]}]}
+/* 10 tangent arc to two circles, from outside */
+function g10(){const O1=[210,260],O2=[520,260],r1=70,r2=50,R=150,O=ciBy(O1,R+r1,O2,R+r2,UP),T1=add(O1,[(O[0]-O1[0])/(R+r1),(O[1]-O1[1])/(R+r1)],r1),T2=add(O2,[(O[0]-O2[0])/(R+r2),(O[1]-O2[1])/(R+r2)],r2);
+return[
+{t:'ارسم الدائرتين المعلومتين (مركزيهما O1 و O2). قوس التماس (tangent arc) نصف قطره R المعلوم.',tn:'Compass',prims:[circ(O1,r1),circ(O2,r2),P(O1,'O1'),P(O2,'O2'),T([640,90],'r1 = 70, r2 = 50',{sz:14}),T([640,116],'R = 150',{bold:1,sz:14})]},
+{t:'مركز O1 وفتحة R + r1: ارسم قوس فوق الدائرتين.',tn:'Compass',prims:[arcTo(O1,R+r1,O,13)]},
+{t:'مركز O2 وفتحة R + r2: ارسم قوس يقطع القوس الأول في O. O هو مركز قوس التماس.',tn:'Compass',prims:[arcTo(O2,R+r2,O,13),P(O,'O')]},
+{t:'وصّل O بـ O1 و O بـ O2. المستقيمان يقطعوا الدائرتين المعلومتين في نقطتي التماس T1 و T2.',tn:'Ruler',tool:ruler(O,O1),prims:[L(O,O1,'c'),L(O,O2,'c'),P(T1,'T1'),P(T2,'T2')]},
+{t:'مركز O وفتحة R: ارسم القوس من T1 لـ T2. يمس الدائرتين من الخارج.',tn:'Compass',fade:true,prims:[arcS(O,R,T1,T2,'e')]},{t:'النتيجة النهائية: قوس التماس الخارجي يمس الدائرتين من الخارج بدون أي أدوات.',fade:true,prims:[]}]}
+/* 11 tangent arc to two circles, from inside */
+function g11(){const O1=[250,270],O2=[500,270],r1=70,r2=50,R=210,O=ciBy(O1,R-r1,O2,R-r2,UP),T1=add(O,[(O1[0]-O[0])/(R-r1),(O1[1]-O[1])/(R-r1)],R),T2=add(O,[(O2[0]-O[0])/(R-r2),(O2[1]-O[1])/(R-r2)],R);
+return[
+{t:'ارسم الدائرتين المعلومتين (مركزيهما O1 و O2). قوس التماس نصف قطره R المعلوم، أكبر من الدائرتين.',tn:'Compass',prims:[circ(O1,r1),circ(O2,r2),P(O1,'O1'),P(O2,'O2'),T([640,90],'r1 = 70, r2 = 50',{sz:14}),T([640,116],'R = 210',{bold:1,sz:14})]},
+{t:'مركز O1 وفتحة R − r1: ارسم قوس فوق الدائرتين.',tn:'Compass',prims:[arcTo(O1,R-r1,O,14)]},
+{t:'مركز O2 وفتحة R − r2: ارسم قوس يقطع القوس الأول في O. O هو مركز قوس التماس.',tn:'Compass',prims:[arcTo(O2,R-r2,O,14),P(O,'O')]},
+{t:'ارسم مستقيمين من O مارين بـ O1 و O2، لحد ما يقطعوا الدائرتين في نقطتي التماس T1 و T2.',tn:'Ruler',tool:ruler(O,T1),prims:[L(O,T1,'c'),L(O,T2,'c'),P(T1,'T1'),P(T2,'T2')]},
+{t:'مركز O وفتحة R: ارسم القوس من T1 لـ T2. يمس الدائرتين من الداخل.',tn:'Compass',fade:true,prims:[arcS(O,R,T1,T2,'e')]},{t:'النتيجة النهائية: قوس التماس الداخلي يمس الدائرتين من الداخل بدون أي أدوات.',fade:true,prims:[]}]}
+const CH=[
+{t:'Bisect a given line',ar:'تنصيف خط مستقيم',tag:'العمودي المنصّف (perpendicular bisector) بالبرجل',f:g1,kp:['افتح البرجل <b>أكتر من نص AB</b>.','استخدم <b>نفس الفتحة</b> من A ومن B.','المستقيم المار بنقطتي التقاطع هو <b>العمودي المنصّف (perpendicular bisector)</b>.','ويقطع AB في <b>نقطة المنتصف M</b> بزاوية 90°.']},
+{t:'Perpendicular from a point on the line',ar:'إقامة عمود على خط مستقيم من نقطة واقعة عليه',tag:'إقامة عمود 90° عند P',f:g2,kp:['الأول علّم <b>مسافتين متساويتين</b> على ناحيتي P.','افتح البرجل <b>أوسع من CP</b>.','استخدم <b>نفس الفتحة</b> من C ومن D.','وصّل P بنقطة التقاطع E: يبقى PE <b>عمودي (perpendicular)</b> على AB.']},
+{t:'Perpendicular from a point outside the line',ar:'إقامة عمود على مستقيم من نقطة خارجة عنه',tag:'إنزال عمود 90° من P',f:g3,kp:['القوس الأول من P لازم <b>يقطع المستقيم مرتين</b> (في C و D).','افتح البرجل <b>أكتر من نص CD</b>.','القوسين من C و D (بنفس الفتحة) يتقاطعوا في E، <b>على الناحية التانية</b> من المستقيم.','PE <b>عمودي</b> على AB ويقابله في F.']},
+{t:'Divide a line into equal parts',ar:'تقسيم خط مستقيم إلى عدة أجزاء متساوية',tag:'تقسيم AB لـ 5 أجزاء متساوية',f:g4,kp:['ارسم <b>مستقيم مساعد (auxiliary line)</b> من A بأي زاوية مناسبة.','علّم عليه <b>n مسافات متساوية</b> بالبرجل.','وصّل <b>آخر علامة بـ B</b>.','<b>مستقيمات متوازية (parallel lines)</b> من باقي العلامات بتقسم AB لـ n أجزاء متساوية.']},
+{t:'Bisect a given angle',ar:'تنصيف زاوية',tag:'منصّف الزاوية (angle bisector) بالبرجل',f:g5,kp:['قوس من <b>رأس الزاوية O</b> يقطع الضلعين في P و Q.','قوسين متساويين من P و Q (أكتر من نص PQ) يتقاطعوا في <b>R</b>.','المستقيم <b>OR</b> بينصّف الزاوية.','الزاويتين <b>متساويتين</b>.']},
+{t:'Regular pentagon, given its side',ar:'رسم خماسي منتظم بمعلومية طول ضلعه',tag:'خماسي (pentagon) على ضلع معلوم AB',f:g6,kp:['الخماسي المنتظم (regular pentagon) له <b>5 أضلاع متساوية</b> و<b>5 زوايا متساوية 108°</b>.','<b>القطر AD</b> حوالي 1.618 × طول الضلع.','الرأس العلوي E على بعد <b>قطر واحد</b> من A ومن B.','الرأسين التانيين على بعد <b>ضلع واحد</b> من جيرانهم.']},
+{t:'Regular pentagon inside a circle',ar:'رسم خماسي منتظم بمعلومية نصف قطر الدائرة',tag:'خماسي من نصف القطر R',f:g7,kp:['ارسم الدائرة و<b>خطي مركز متعامدين</b>.','<b>نصّف نصف القطر OB</b> عشان تجيب M.','المسافة <b>CN</b> (قوس مركزه M وفتحته MC) هي ضلع الخماسي.','<b>علّم CN</b> خمس مرات حوالين الدائرة.']},
+{t:'Regular hexagon, given its side',ar:'رسم سداسي منتظم بمعلومية طول ضلعه',tag:'سداسي (hexagon) على ضلع معلوم AB',f:g8,kp:['في السداسي المنتظم (regular hexagon) <b>الضلع يساوي نصف قطر</b> دائرته.','قوسين بفتحة AB من A و B بيدوا <b>المركز O</b>.','ارسم الدائرة المارة بـ A و B.','<b>علّم AB</b> حوالين الدائرة عشان تجيب C و D و E و F.']},
+{t:'Regular hexagon inside a circle',ar:'رسم سداسي منتظم داخل دائرة بمعلومية نصف قطر الدائرة',tag:'سداسي من نصف القطر R',f:g9,kp:['سيب البرجل على فتحة <b>نصف القطر R</b>.','علّم R من طرفي قطر: هتجيب <b>6 نقط</b>.','الرؤوس متباعدة <b>60°</b>.','<b>كل ضلع = R</b>.']},
+{t:'Tangent arc to two circles (from outside)',ar:'رسم قوس مماس يمس دائرتين من الخارج',tag:'قوس تماس خارجي (external tangent) بنصف قطر R',f:g10,kp:['المركز O على بعد <b>R + r1</b> من O1 و<b>R + r2</b> من O2.','القوسين يتقاطعوا في <b>O</b>.','نقطتا التماس T1 و T2 واقعتين على المستقيمين <b>الواصلين بين المراكز</b>.','ارسم القوس بفتحة R من <b>T1 لـ T2</b>.']},
+{t:'Tangent arc to two circles (from inside)',ar:'رسم قوس مماس يمس دائرتين من الداخل',tag:'قوس تماس داخلي (internal tangent) بنصف قطر R',f:g11,kp:['المركز O على بعد <b>R − r1</b> من O1 و<b>R − r2</b> من O2.','القوسين يتقاطعوا في <b>O</b>.','نقطتا التماس واقعتين على المستقيمين من O <b>المارين بـ O1 و O2</b>، على الدائرتين.','الدائرتين المعلومتين <b>جوه</b> القوس.']}];
+$('main').innerHTML='<section class="sp" id="s0"><div class="hero"><small>الصف الأول الثانوي</small><h1><span class="u">رسم هندسي</span></h1><p>حداشر رسمة أساسية، خطوة بخطوة. دوس <b>التالي</b>، أو اختار أي خطوة من القايمة عشان تروح ليها على طول. الخطوة اللي انت واقف عليها بتبقى متعلّمة.</p></div><div class="toc" id="toc"></div></section>'+CH.map((c,i)=>'<section class="sp" id="s'+(i+1)+'"><div class="ch"><span class="num">'+(i<9?'0':'')+(i+1)+'</span><div class="titles"><h2>'+c.ar+'</h2><span class="en" lang="en">'+c.t+'</span></div></div><div class="lab"><h4>'+c.tag+'</h4><div id="lab'+(i+1)+'"></div></div><div class="kp"><div class="kh">نقاط أساسية</div><ul>'+c.kp.map(k=>'<li>'+k+'</li>').join('')+'</ul></div></section>').join('');
+CH.forEach((c,i)=>stepper('lab'+(i+1),{w:900,h:440,steps:c.f()}));
+const secs=[...document.querySelectorAll('.sp')],names=['البداية',...CH.map((c,i)=>(i<9?'0':'')+(i+1)+' · '+c.ar)],sel=$('sel');
+sel.innerHTML=names.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('');
+$('toc').innerHTML=CH.map((c,i)=>'<button type="button" data-i="'+(i+1)+'"><b>'+(i<9?'0':'')+(i+1)+'</b>'+c.ar+'</button>').join('');
+const go=i=>secs[Math.max(0,Math.min(secs.length-1,i))].scrollIntoView({behavior:'smooth',block:'start'}),cur=()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<140)k=i});return k};
+sel.onchange=()=>go(+sel.value);$('pv').onclick=()=>go(cur()-1);$('nx').onclick=()=>go(cur()+1);$('toc').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+addEventListener('scroll',()=>{sel.value=cur();const h=document.documentElement;$('prog').style.width=(100*scrollY/Math.max(1,h.scrollHeight-innerHeight))+'%'},{passive:true});
+requestAnimationFrame(tick);
+</script></body></html>
